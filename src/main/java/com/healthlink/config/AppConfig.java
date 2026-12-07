@@ -1,11 +1,40 @@
+
 package com.healthlink.config;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.servlet.config.annotation.*;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
 @Configuration
 public class AppConfig implements WebMvcConfigurer {
- @Override public void addCorsMappings(CorsRegistry registry){registry.addMapping("/api/**").allowedOrigins("http://localhost:3000","http://127.0.0.1:3000").allowedMethods("GET","POST","PUT","DELETE","OPTIONS").allowedHeaders("*");}
- @Bean public PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder();}
+
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+
+        registry.addMapping("/api/**")
+                .allowedOrigins(
+                        "https://healthlink-venuprakash.vercel.app",
+                        "http://localhost:3000",
+                        "http://127.0.0.1:3000"
+                )
+                .allowedMethods(
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "DELETE",
+                        "PATCH",
+                        "OPTIONS"
+                )
+                .allowedHeaders("*")
+                .allowCredentials(true);
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
 }
